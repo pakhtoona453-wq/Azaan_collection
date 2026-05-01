@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-deep: #00473E;
+  --color-emerald-mid: #006354;
+  --color-emerald-light: #008066;
+  --color-gold: #FFB800;
+  --color-gold-dark: #E5A600;
+  --color-navy: #0A1628;
+  --color-navy-light: #1A2940;
+  --color-bg: #F4F7F6;
+  --color-text: #1A1A1A;
+  --color-text-light: #6B7280;
+  --color-whatsapp: #25D366;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.card-press {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-press:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.super-ellipse {
+  border-radius: 20px;
+}
+
+.whatsapp-glow {
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.4), 0 0 40px rgba(37, 211, 102, 0.15);
+}
+
+.gradient-btn {
+  background: linear-gradient(135deg, #00473E 0%, #006354 100%);
+}
+
+.price-tag {
+  background: #0A1628;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.4), 0 0 40px rgba(37, 211, 102, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(37, 211, 102, 0.6), 0 0 60px rgba(37, 211, 102, 0.25);
+  }
+}
+
+.whatsapp-pulse {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
